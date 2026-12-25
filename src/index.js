@@ -628,7 +628,7 @@ app.get('*', (_req, res) => {
   res.sendFile(path.join(DIST_DIR, 'index.html'));
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`OpenWA-OTP running on port ${PORT} (env: ${process.env.NODE_ENV || 'development'})`);
   initWhatsApp().catch((err) => console.error('WhatsApp startup failed:', err));
 });
